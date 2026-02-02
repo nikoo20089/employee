@@ -1,0 +1,58 @@
+<html>
+<head>
+    <title>Employee AJAX Form</title>
+    <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+</head>
+
+<body>
+
+<h2>Employee Details</h2>
+
+Employee ID: <input type="text" id="eid"><br><br>
+Employee Name: <input type="text" id="ename"><br><br>
+Date of Birth: <input type="date" id="dob"><br><br>
+Designation: <input type="text" id="designation"><br><br>
+Salary: <input type="number" id="salary"><br><br>
+
+<button id="submit">Submit</button>
+
+<br><br>
+<div id="res"></div>
+
+</body>
+
+<script>
+$(document).ready(function(){
+    $("#submit").click(function(){
+
+        $.ajax({
+            url: "employee.php",
+            type: "post",
+            data: {
+                eid: $("#eid").val(),
+                ename: $("#ename").val(),
+                dob: $("#dob").val(),
+                designation: $("#designation").val(),
+                salary: $("#salary").val()
+            },
+
+            beforeSend: function(){
+                $("#res").text("Submitting employee details...");
+            },
+
+            success: function(response){
+                $("#res").html(response);
+            },
+
+            complete: function(xhr, status){
+                // runs after request is completed
+            }
+        });
+
+    });
+});
+</script>
+</html>
+
+
+
